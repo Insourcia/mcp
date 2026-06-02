@@ -1,0 +1,7 @@
+# AI-agent skill copies scattered by `npx skills add -a '*'` (skills.sh).
+# Keep only .claude/skills/ (Claude Code) and .agents/skills/ (universal
+# convention); every other agent gets a duplicate copy we don't want in git.
+/.*/skills/
+!/.claude/skills/
+!/.agents/skills/
+/skills/
