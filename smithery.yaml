@@ -10,7 +10,7 @@ configSchema:
     apiKey:
       type: string
       title: "API Key"
-      description: "Insourcia API key (starts with `isk_`). Create one at https://app.insourcia.io/settings/api-keys. Leave empty to use OAuth instead."
+      description: "Insourcia API key (starts with `isk_`). Create one at https://app.insourcia.io/settings/api. Leave empty to use OAuth instead."
       pattern: "^isk_[A-Za-z0-9_-]+$"
 
 exampleConfig:
