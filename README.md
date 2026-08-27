@@ -1,61 +1,45 @@
-# Insourcia MCP - Smithery Listing
+# Insourcia MCP
 
-This repo publishes the [Insourcia](https://insourcia.io) MCP server on the [Smithery](https://smithery.ai) catalog.
+Public metadata for the **Insourcia** MCP server. The server itself is hosted by
+Insourcia - this repository holds no source code and no deployment.
 
-The server itself is hosted by Insourcia at `https://mcp.insourcia.io`. This repo only contains the Smithery listing metadata - no source code, no deployment.
+**French private-company intelligence**: search companies by name or SIREN/SIRET,
+financial statements, directors and beneficial owners, ownership graphs, M&A and
+insolvency events, watchlists and saved searches.
 
-## What it does
+## Connect
 
-Insourcia is a French company intelligence platform: financials, directors, and M&A events for private (non-listed) French companies. The MCP server exposes 18 tools.
+| | |
+|---|---|
+| Endpoint | `https://mcp.insourcia.io/mcp` |
+| Transport | Streamable HTTP |
+| Auth | OAuth 2.1 + PKCE, with dynamic client registration |
+| Account | required - the free plan is enough to connect |
 
-### Company data
+**Setup instructions for every supported client live at
+<https://insourcia.io/docs/guides/mcp>.** That page is the single source of truth;
+this README deliberately does not duplicate it.
 
-- `search_companies` - search companies by name, SIREN/SIRET, sector, location, financial criteria
-- `resolve_companies` - resolve a batch of company names to SIREN
-- `get_company` - full company profile (identity, status, contact, structure)
-- `get_financials` - historical financial statements
-- `get_credit_risk` - credit risk score (Pro plan)
-- `get_company_graph` - ownership and subsidiary graph
+## Where this server is listed
 
-### Directors
+- Official MCP Registry - `io.insourcia/insourcia`
+- Smithery - <https://smithery.ai/server/insourcia/insourcia>
 
-- `get_directors` - current and past directors / beneficial owners
-- `search_directors` - search directors by name, age, nationality
-- `search_director_companies` - all companies tied to a given director
+## Tool surface
 
-### Events and news
+Deliberately not listed here. A copied list goes stale without anyone noticing -
+this repository advertised 5 tools for three months while the server served 18.
+Read it from the server instead, which needs no authentication:
 
-- `search_events` - search corporate events across companies (M&A, insolvency proceedings, BODACC)
-- `get_events` - events for a single company
-- `get_news` - personalised news feed
-- `mark_news_read` - mark news items as read
-
-### Watchlists and saved searches
-
-- `watch_company` / `unwatch_company` - add or remove a company from your watchlist
-- `list_watched_companies` - list watched companies
-- `create_saved_search` - save a search as a monitored query
-- `list_saved_searches` - list saved searches
-
-All read tools are annotated `readOnlyHint: true`. `unwatch_company` is the only tool annotated `destructiveHint: true`.
-
-## Authentication
-
-An Insourcia account is required. Two modes are supported:
-
-**OAuth (recommended for claude.ai and web clients)** - discovery via `/.well-known/oauth-authorization-server`, with dynamic client registration. No config needed; sign in with your Insourcia account.
-
-**API key (Claude Desktop, ChatGPT, scripts)** - pass an `isk_…` key in the Smithery config. Create one at <https://app.insourcia.io/settings/api>.
-
-The Free plan can connect and use most tools, under lower rate limits. `get_credit_risk` and result pagination require the Pro plan.
-
-## Transport
-
-Streamable HTTP. Endpoint: `https://mcp.insourcia.io/mcp`.
+```bash
+curl -s -X POST https://mcp.insourcia.io/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}'
+```
 
 ## Links
 
-- Server: <https://mcp.insourcia.io>
-- App: <https://app.insourcia.io>
 - Docs: <https://insourcia.io/docs/guides/mcp>
+- App: <https://app.insourcia.io> (API keys under Settings > API)
 - Privacy policy: <https://insourcia.io/confidentialite>
