@@ -23,7 +23,6 @@ this README deliberately does not duplicate it.
 ## Where this server is listed
 
 - Official MCP Registry - `io.insourcia/insourcia`
-- Smithery - <https://smithery.ai/server/insourcia/insourcia>
 
 ## Tool surface
 
