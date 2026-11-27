@@ -17,7 +17,7 @@ insolvency events, watchlists and saved searches.
 | Account | required - the free plan is enough to connect |
 
 **Setup instructions for every supported client live at
-<https://insourcia.io/docs/guides/mcp>.** That page is the single source of truth;
+<https://insourcia.io/docs/guides/mcp/>.** That page is the single source of truth;
 this README deliberately does not duplicate it.
 
 ## Where this server is listed
@@ -39,6 +39,6 @@ curl -s -X POST https://mcp.insourcia.io/mcp \
 
 ## Links
 
-- Docs: <https://insourcia.io/docs/guides/mcp>
+- Docs: <https://insourcia.io/docs/guides/mcp/>
 - App: <https://app.insourcia.io> (API keys under Settings > API)
-- Privacy policy: <https://insourcia.io/confidentialite>
+- Privacy policy: <https://insourcia.io/privacy/>
